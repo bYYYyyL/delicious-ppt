@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+~$*.pptx
+*.tmp
+.DS_Store
+Thumbs.db
+demo*.pptx
+reference*.pptx
+zimbabwe_v25_reference.pptx

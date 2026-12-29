@@ -349,11 +349,14 @@ class Slide:
         name: Optional[str] = None,
         line_color: Optional[str] = None,
         line_pt: float = 0.75,
+        rot_deg: float = 0.0,
         shadow: Optional[Tuple[float, float, float]] = None,
     ) -> int:
-        """Draw a rectangle with linear or radial studio gradient fill, optional rim border & shadow."""
+        """Draw a rectangle with linear or radial studio gradient fill, optional rotation, rim border & shadow."""
         spid = self._alloc_spid()
         sp_name = self._resolve_name(name, "Grad", spid)
+        rot_mod = rot_deg % 360.0
+        rot_attr = f' rot="{int(round(rot_mod * 60000))}"' if rot_mod else ""
         grad_xml = self._build_grad_xml(stops, angle_deg=angle_deg, radial=radial)
         if line_color:
             lw = int(round(line_pt * 12700))
@@ -367,7 +370,7 @@ class Slide:
             f'<p:sp>'
             f'<p:nvSpPr><p:cNvPr id="{spid}" name="{sp_name}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'
             f'<p:spPr>'
-            f'<a:xfrm><a:off x="{_in(x)}" y="{_in(y)}"/><a:ext cx="{_in(w)}" cy="{_in(h)}"/></a:xfrm>'
+            f'<a:xfrm{rot_attr}><a:off x="{_in(x)}" y="{_in(y)}"/><a:ext cx="{_in(w)}" cy="{_in(h)}"/></a:xfrm>'
             f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
             f'{grad_xml}'
             f'{ln_xml}'
@@ -405,9 +408,19 @@ class Slide:
             stops, radial=True, name=name or "spotlight",
         )
 
-    def add_line(self, x: float, y: float, w: float, h: float, color: str, name: Optional[str] = None, alpha: Optional[float] = None) -> int:
+    def add_line(
+        self,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        color: str,
+        name: Optional[str] = None,
+        alpha: Optional[float] = None,
+        rot_deg: float = 0.0,
+    ) -> int:
         """Draw a hairline rule as a thin rect so PowerPoint Morph interpolates cleanly."""
-        return self.add_rect(x, y, w, h, fill=color, line_color=None, name=name, alpha=alpha)
+        return self.add_rect(x, y, w, h, fill=color, line_color=None, name=name, rot_deg=rot_deg, alpha=alpha)
 
     def add_ellipse(
         self,
@@ -418,25 +431,77 @@ class Slide:
         fill: Optional[str] = None,
         line_color: Optional[str] = None,
         line_pt: float = 1.0,
+        rot_deg: float = 0.0,
         name: Optional[str] = None,
         alpha: Optional[float] = None,
+        shadow: Optional[Tuple[float, float, float]] = None,
     ) -> int:
         ry = rx if ry is None else ry
         spid = self._alloc_spid()
         sp_name = self._resolve_name(name, "Ellipse", spid)
+        rot_mod = rot_deg % 360.0
+        rot_attr = f' rot="{int(round(rot_mod * 60000))}"' if rot_mod else ""
         fill_xml = f"<a:solidFill>{_srgb_xml(fill, alpha)}</a:solidFill>" if fill else "<a:noFill/>"
         if line_color:
             lw = int(round(line_pt * 12700))
-            ln_xml = f'<a:ln w="{lw}"><a:solidFill>{_srgb_xml(line_color)}</a:solidFill></a:ln>'
+            ln_xml = f'<a:ln w="{lw}"><a:solidFill>{_srgb_xml(line_color, alpha)}</a:solidFill></a:ln>'
         else:
             ln_xml = "<a:ln><a:noFill/></a:ln>"
+        eff_xml = self._shadow_xml(shadow)
         xml = (
             f'<p:sp>'
             f'<p:nvSpPr><p:cNvPr id="{spid}" name="{sp_name}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'
             f'<p:spPr>'
-            f'<a:xfrm><a:off x="{_in(cx - rx)}" y="{_in(cy - ry)}"/><a:ext cx="{_in(rx * 2)}" cy="{_in(ry * 2)}"/></a:xfrm>'
+            f'<a:xfrm{rot_attr}><a:off x="{_in(cx - rx)}" y="{_in(cy - ry)}"/><a:ext cx="{_in(rx * 2)}" cy="{_in(ry * 2)}"/></a:xfrm>'
             f'<a:prstGeom prst="ellipse"><a:avLst/></a:prstGeom>'
-            f'{fill_xml}{ln_xml}'
+            f'{fill_xml}{ln_xml}{eff_xml}'
+            f'</p:spPr>'
+            f'<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="zh-CN"/></a:p></p:txBody>'
+            f'</p:sp>'
+        )
+        self._shapes_xml.append(xml)
+        return spid
+
+    def add_shape(
+        self,
+        prst: str,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        fill: Optional[str] = None,
+        line_color: Optional[str] = None,
+        line_pt: float = 1.0,
+        rot_deg: float = 0.0,
+        alpha: Optional[float] = None,
+        adj: Optional[Dict[str, int]] = None,
+        shadow: Optional[Tuple[float, float, float]] = None,
+        name: Optional[str] = None,
+    ) -> int:
+        """Draw any native OOXML preset shape (donut, blockArc, pie, frame, rtTriangle, parallelogram, etc.)."""
+        spid = self._alloc_spid()
+        sp_name = self._resolve_name(name, f"Shape_{prst}", spid)
+        rot_mod = rot_deg % 360.0
+        rot_attr = f' rot="{int(round(rot_mod * 60000))}"' if rot_mod else ""
+        if adj:
+            gd_xml = "".join(f'<a:gd name="{_esc(k)}" fmla="val {int(v)}"/>' for k, v in adj.items())
+            av_xml = f"<a:avLst>{gd_xml}</a:avLst>"
+        else:
+            av_xml = "<a:avLst/>"
+        fill_xml = f"<a:solidFill>{_srgb_xml(fill, alpha)}</a:solidFill>" if fill else "<a:noFill/>"
+        if line_color:
+            lw = int(round(line_pt * 12700))
+            ln_xml = f'<a:ln w="{lw}"><a:solidFill>{_srgb_xml(line_color, alpha)}</a:solidFill></a:ln>'
+        else:
+            ln_xml = "<a:ln><a:noFill/></a:ln>"
+        eff_xml = self._shadow_xml(shadow)
+        xml = (
+            f'<p:sp>'
+            f'<p:nvSpPr><p:cNvPr id="{spid}" name="{sp_name}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'
+            f'<p:spPr>'
+            f'<a:xfrm{rot_attr}><a:off x="{_in(x)}" y="{_in(y)}"/><a:ext cx="{_in(w)}" cy="{_in(h)}"/></a:xfrm>'
+            f'<a:prstGeom prst="{_esc(prst)}">{av_xml}</a:prstGeom>'
+            f'{fill_xml}{ln_xml}{eff_xml}'
             f'</p:spPr>'
             f'<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="zh-CN"/></a:p></p:txBody>'
             f'</p:sp>'
@@ -627,6 +692,8 @@ class Slide:
         alpha: Optional[float] = None,
         name: Optional[str] = None,
         margin: Tuple[float, float, float, float] = (0.04, 0.02, 0.04, 0.02),
+        rot_deg: float = 0.0,
+        vertical: bool = False,
     ) -> int:
         lines = text.split("\n")
         paragraphs = []
@@ -651,7 +718,10 @@ class Slide:
                     ],
                 }
             )
-        return self.add_rich_text(x, y, w, h, paragraphs, valign=valign, name=name, margin=margin)
+        return self.add_rich_text(
+            x, y, w, h, paragraphs, valign=valign, name=name, margin=margin,
+            rot_deg=rot_deg, vertical=vertical,
+        )
 
     def add_rich_text(
         self,
@@ -663,12 +733,17 @@ class Slide:
         valign: str = "t",
         name: Optional[str] = None,
         margin: Tuple[float, float, float, float] = (0.04, 0.02, 0.04, 0.02),
+        rot_deg: float = 0.0,
+        vertical: bool = False,
     ) -> int:
         spid = self._alloc_spid()
         sp_name = self._resolve_name(name, "Text", spid)
         anchor_map = {"t": "t", "m": "ctr", "ctr": "ctr", "b": "b"}
         anchor = anchor_map.get(valign, "t")
         l_ins, t_ins, r_ins, b_ins = (_in(m) for m in margin)
+        rot_mod = rot_deg % 360.0
+        rot_attr = f' rot="{int(round(rot_mod * 60000))}"' if rot_mod else ""
+        vert_attr = ' vert="eaVert"' if vertical else ""
 
         p_xmls = []
         for p in paragraphs:
@@ -711,12 +786,12 @@ class Slide:
             f'<p:nvPr/>'
             f'</p:nvSpPr>'
             f'<p:spPr>'
-            f'<a:xfrm><a:off x="{_in(x)}" y="{_in(y)}"/><a:ext cx="{_in(w)}" cy="{_in(h)}"/></a:xfrm>'
+            f'<a:xfrm{rot_attr}><a:off x="{_in(x)}" y="{_in(y)}"/><a:ext cx="{_in(w)}" cy="{_in(h)}"/></a:xfrm>'
             f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
             f'<a:noFill/><a:ln><a:noFill/></a:ln>'
             f'</p:spPr>'
             f'<p:txBody>'
-            f'<a:bodyPr wrap="square" lIns="{l_ins}" tIns="{t_ins}" rIns="{r_ins}" bIns="{b_ins}" anchor="{anchor}"/>'
+            f'<a:bodyPr{vert_attr} wrap="square" lIns="{l_ins}" tIns="{t_ins}" rIns="{r_ins}" bIns="{b_ins}" anchor="{anchor}"/>'
             f'<a:lstStyle/>'
             f'{"".join(p_xmls)}'
             f'</p:txBody>'
@@ -1539,6 +1614,7 @@ def validate_pptx(path: str) -> Tuple[List[str], List[str], List[str]]:
 
         prev_morph_names: set = set()
         prev_morph_dims: Dict[str, Tuple[float, float]] = {}
+        prev_morph_geom: Dict[str, Tuple[str, Tuple[Tuple[str, str], ...]]] = {}
         ns = {"a": NS_A, "p": NS_P, "p159": NS_P159}
 
         for idx, sf in enumerate(slide_files, 1):
@@ -1594,15 +1670,28 @@ def validate_pptx(path: str) -> Tuple[List[str], List[str], List[str]]:
             # Collect intentional shared '!!' names (ignore auto-isolated '!!_s{idx}_*' shapes)
             cur_morph_names = set()
             cur_morph_dims: Dict[str, Tuple[float, float]] = {}
+            cur_morph_geom: Dict[str, Tuple[str, Tuple[Tuple[str, str], ...]]] = {}
             for sp in root.findall(".//p:sp", ns):
                 cnv = sp.find(".//p:cNvPr", ns)
                 nm = cnv.attrib.get("name", "") if cnv is not None else ""
                 if not nm.startswith("!!") or nm.startswith("!!_s"):
                     continue
+                if nm in cur_morph_names:
+                    warnings.append(f"Slide {idx:02d}: duplicate Morph name {nm!r} on same slide (causes ghost shapes)")
                 cur_morph_names.add(nm)
                 ext = sp.find("p:spPr/a:xfrm/a:ext", ns)
                 if ext is not None:
                     cur_morph_dims[nm] = (int(ext.attrib["cx"]) / EMU_PER_INCH, int(ext.attrib["cy"]) / EMU_PER_INCH)
+                pg = sp.find("p:spPr/a:prstGeom", ns)
+                if pg is not None:
+                    prst_val = pg.attrib.get("prst", "rect")
+                    av_pairs = tuple(
+                        sorted(
+                            (gd.attrib.get("name", ""), gd.attrib.get("fmla", ""))
+                            for gd in pg.findall("a:avLst/a:gd", ns)
+                        )
+                    )
+                    cur_morph_geom[nm] = (prst_val, av_pairs)
 
             has_morph = root.find(".//p159:morph", ns) is not None
             if has_morph:
@@ -1613,7 +1702,7 @@ def validate_pptx(path: str) -> Tuple[List[str], List[str], List[str]]:
                     warnings.append(f"Slide {idx:02d}: p159:morph enabled but 0 matching '!!' shapes with Slide {idx - 1:02d}")
                 else:
                     info.append(f"Slide {idx:02d}: Morph OK ({len(matched)} matched '!!' objects: {', '.join(matched[:6])}{'...' if len(matched) > 6 else ''})")
-                    # Guard against thin-line-to-block / full-background explosions
+                    # Guard against thin-line-to-block explosions & adj/prst ghost-shape bugs
                     for nm in matched:
                         if nm in prev_morph_dims and nm in cur_morph_dims:
                             pw, ph = prev_morph_dims[nm]
@@ -1626,17 +1715,26 @@ def validate_pptx(path: str) -> Tuple[List[str], List[str], List[str]]:
                                 warnings.append(
                                     f"Slide {idx:02d}: Morph thin-line explosion on {nm!r} ({pw:.2f}x{ph:.2f} in -> {cw:.2f}x{ch:.2f} in)"
                                 )
+                        if nm in prev_morph_geom and nm in cur_morph_geom:
+                            if prev_morph_geom[nm] != cur_morph_geom[nm]:
+                                warnings.append(
+                                    f"Slide {idx:02d}: Morph preset/adj mismatch on {nm!r} "
+                                    f"({prev_morph_geom[nm][0]} {prev_morph_geom[nm][1]} -> {cur_morph_geom[nm][0]} {cur_morph_geom[nm][1]}) "
+                                    f"— freeze adj values identically across slides to avoid PowerPoint duplicate ghost shapes"
+                                )
             else:
                 info.append(f"Slide {idx:02d}: non-Morph transition")
             prev_morph_names = cur_morph_names
             prev_morph_dims = cur_morph_dims
+            prev_morph_geom = cur_morph_geom
 
-            # Trailing punctuation audit on visible text blocks
+            # Trailing punctuation & banned bottom-right page-number footer audit
             for sp in root.findall(".//p:sp", ns):
                 txt = "".join((t.text or "") for t in sp.findall(".//a:t", ns)).strip()
                 if not txt:
                     continue
                 xfrm = sp.find("p:spPr/a:xfrm", ns)
+                x0_in = y0_in = 0.0
                 if xfrm is not None:
                     off, ext = xfrm.find("a:off", ns), xfrm.find("a:ext", ns)
                     if off is not None and ext is not None:
@@ -1644,6 +1742,9 @@ def validate_pptx(path: str) -> Tuple[List[str], List[str], List[str]]:
                         x1, y1 = x0 + int(ext.attrib["cx"]), y0 + int(ext.attrib["cy"])
                         if x1 <= 0 or x0 >= SLIDE_W_EMU or y1 <= 0 or y0 >= SLIDE_H_EMU:
                             continue
+                        x0_in, y0_in = x0 / EMU_PER_INCH, y0 / EMU_PER_INCH
+                if x0_in >= 10.5 and y0_in >= 6.45 and re.fullmatch(r"\d{1,2}(\s*/\s*\d{1,2})?", txt):
+                    warnings.append(f"Slide {idx:02d}: bottom-right page number footer detected ({txt!r}) — page numbers are banned")
                 if txt[-1] in "。，；、,;":
                     warnings.append(f"Slide {idx:02d}: trailing punctuation at end of text block: {txt[-24:]!r}")
                 elif txt.endswith(".") and not txt.endswith("...") and len(txt) >= 2 and (txt[-2].isalpha() or "\u4e00" <= txt[-2] <= "\u9fff"):
@@ -1680,7 +1781,12 @@ def validate_pptx(path: str) -> Tuple[List[str], List[str], List[str]]:
                 y1 = y0 + int(ext.attrib["cy"])
                 cw = max(0, min(x1, SLIDE_W_EMU) - max(x0, 0))
                 ch = max(0, min(y1, SLIDE_H_EMU) - max(y0, 0))
-                red_area += cw * ch
+                prst_el = sppr.find("a:prstGeom", ns)
+                prst = prst_el.attrib.get("prst", "rect") if prst_el is not None else "rect"
+                fill_factor = {"blockArc": 0.18, "donut": 0.28, "frame": 0.16, "arc": 0.05}.get(prst, 1.0)
+                alp_el = fill.find("a:alpha", ns)
+                alp_factor = (int(alp_el.attrib["val"]) / 100000.0) if (alp_el is not None and "val" in alp_el.attrib) else 1.0
+                red_area += cw * ch * fill_factor * alp_factor
             red_pct = (red_area / (SLIDE_W_EMU * SLIDE_H_EMU)) * 100.0
             if red_pct > 15.0:
                 warnings.append(f"Slide {idx:02d}: red accent fill covers {red_pct:.1f}% of canvas (> 15%)")

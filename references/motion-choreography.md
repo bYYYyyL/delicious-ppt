@@ -1,85 +1,67 @@
-# Motion Choreography — v2.6 (Modular Atomic Morph Menu)
+# Motion Choreography — v3.0 (Cinema-Grade Kinetic Morph System)
 
-Core doctrine from the user & `@tutuMochi`: **Motion is meaning — not decoration.**
-Every transition must answer **what to look at next** and **what changed since the previous slide**. If a transition draws attention to a shape morphing instead of the content shift, strip it back.
+Core shift from v2 to v3: **Stop making timid 2-label Morph nudges. Direct Keynote/cinema-grade spatial choreography using native PowerPoint Morph.**
+
+When a viewer watches your slides advance, the deck should feel like a **single continuous physical exhibition space** viewed through a smooth cinema camera — zooming into schematics, rotating geometric parts open into exploded blueprints, gliding across multi-plane parallax layers, and snapping focal highlights into place.
 
 ---
 
-## 1. Motion Budget & Selection Strategy
+## 1. Cinema Morph Targets & Pacing
 
-| Role | Target Share | Purpose |
+| Layer | Target | Standard |
 |---|---|---|
-| **Semantic Morph (`p159:morph`)** | **~55–75% of transitions** | Pick **3–5 distinct atomic techniques** from Section 3 that match the deck's actual data & story structure. |
-| **Directional Clean Breaks** | **Chapter shifts & resets** | `push` (`dir="l"` or `"u"`, `680–720 ms`) for new chapters/sections; calm `fade` (`580–680 ms`) for mental resets and closing. |
-| **Tier 2 Rare Climax** | **At most 1 per deck** | One vertical `split` (`700 ms`) + optional curtain unfold Morph (`850 ms`) at the single biggest conceptual clash. |
+| **Morph Coverage** | **75–85% of slide transitions** | Almost every consecutive slide within an act shares a live spatial Morph (`p159:morph option="byObject"`). |
+| **Coordinated `!!` Actors** | **6–18 named actors per Morph** | Combine background cropped type, midground geometric protagonist pieces, and foreground focus rules so the whole frame breathes together. |
+| **Camera Weight (Duration)** | **`680–1450 ms` dynamic range** | Fast mechanical snaps: `680–820 ms` · Standard spatial shifts: `880–1050 ms` · Heavy cinema dollies / parallax / exploded blueprints: **`1100–1450 ms`**. |
+| **Directional / Clean Breaks** | **15–25% of transitions** | Reserve `push` (`l`/`u`, `700 ms`), 1 rare `split` (`720 ms`), and calm closing `fade` (`700 ms`) strictly for intentional act resets. |
 
 ---
 
-## 2. Strictly Forbidden Motion Patterns
+## 2. The 5 Cinema-Grade Morph Techniques (`K1`–`K5`)
 
-1. **Thin-line-to-background explosions (严禁细线变巨块/铺满背景):**
-   Never morph a hairline, bar, or accent rule (`w ≤ 0.15 in` or `h ≤ 0.15 in`) into a thick block or full-screen background (`w ≥ 3.0 in` AND `h ≥ 3.0 in`), or vice versa.
-2. **Aimless shape/line wandering (严禁无语义乱移):**
-   Never reuse a `!!` cursor line or container box across unrelated slides just to force movement. `ppt_engine.py` automatically isolates every non-`!!` shape via `!!_s{slide}_{spid}` so PowerPoint **only** morphs shapes with explicit shared semantic `!!` names.
-3. **Template-script cloning (严禁整套搬运示例剧本):**
-   Never replay all 6 signature acts from `examples/reference_deck_v25.py` (dual-plate opening → TOC zoom → timeline zoom → 3-letter formula → 12-actor meter → 6-dot line → 50/50 split) as a fixed template. Choose only the atomic moves that genuinely clarify the current topic.
-4. **Gimmick animations:** Zero Fly-In, Bounce, Spin, Swivel, Zoom, Typewriter, Dissolve, or click-per-bullet bloat.
+### K1 · Multi-Plane Parallax Camera Dolly (多平面视差镜头推拉 · `1100–1450 ms`)
+Simulate genuine **3D camera tracking depth** in 2D PowerPoint by moving three Z-planes at **different speeds & scales**:
+- **Back Plane (Slow — `0.5–1.2 in` drift):** Cropped giant `240–320pt` ghost numeral (`alpha 5–8%`) or large `donut` background ring shifts slightly and scales `1.05×–1.15×`.
+- **Mid Plane (Hero — decisive zoom/pan):** Your geometric visual protagonist (`blockArc` arcs, die mosaic, architectural frame) scales **`2.0×–3.8×`** into full-slide focal size or pans cleanly into the golden-ratio pocket.
+- **Fore Plane (Fast — sweeps off-canvas):** Outgoing titles, foreground accent wedges, or edge-bleed blocks fly rapidly off the canvas (`x = -6` or `x = 15`, `y = -4` or `y = 9`) in the opposite direction.
 
----
+### K2 · Rotational Blueprint Deconstruction (旋转 + 爆炸拆解 · `950–1250 ms`)
+PowerPoint Morph smoothly interpolates **`rot_deg` + `x/y` + `w/h` + `fill color` simultaneously**!
+- **Slide A (Assembled State):** Stack 3–6 geometric layers (`!!layer_1`..`!!layer_5`) tightly together as one crisp sculptural emblem or rotated isometric diamond (`rot_deg = 45°` or `0°`).
+- **Slide B (Exploded Anatomy):** Rotate the pieces (`45° → 0°` or `0° → 90°`) while pulling them apart along vertical, horizontal, or diagonal axes into a full-slide labelled blueprint (`P09`) — with leader lines & technical callouts appearing cleanly alongside.
+- **Slide C (Re-Assembly / Re-Configuration):** Snap those exact pieces into a proportional bar chart, a 2×2 matrix, or a stacked comparison!
 
-## 3. Modular Atomic Morph Menu (Pick 3–5 per Deck)
+### K3 · Persistent Visual Protagonist Evolution (视觉主角跨 3–5 页连续演化)
+Instead of inventing disconnected graphics on every slide, keep **ONE iconic geometric protagonist** (4–10 named `!!` pieces) alive across **3 to 5 consecutive slides**:
+- *Example (Optics / Semiconductor):* 4 concentric `blockArc` rings (`!!arc_1`..`!!arc_4`) open as a cropped Constructivist Cover emblem → zoom & rotate into a `0.33 NA → 0.55 NA` EUV aperture diagram → flatten/stretch into a proportional comparison → dock cleanly as a miniature badge!
+- *Example (Data / Architecture):* A 3×3 silicon die mosaic (`!!die_1`..`!!die_9`) starts compact inside a `1×` reticle frame → explodes into a `5.5×` CoWoS-L chiplet + HBM4 layout → realigns into live-rising vertical capacity columns!
 
-### M1 — Spine-to-Canvas Expansion (书脊铺展成暗底)
-- **Use for:** Light Monograph Cover → Dark Paradox/Tension Slide (or reversing back).
-- **Mechanics:** A substantial vertical obsidian spine (`!!spine`, `w ≈ 1.05–1.15 in`, `h = 7.50 in` — wide enough to avoid thin-line explosion!) expands smoothly across the canvas to `w = 13.333 in` (`850 ms`), while the cover title (`!!deck_title`) shrinks cleanly to top-left and a focal stat (`!!stat_85`) magnifies into the spotlight.
+### K4 · Edge-Bleed Kinetic Sweeps (画外涌入与裁切退场)
+Never let dramatic elements simply pop into existence inside polite margins. Stage entering protagonists, diagonal slashes, or vertical column stubs **partially or fully off-canvas** (`x < -2`, `x > 14`, `y > 7.7`) on Slide N so they physically glide into frame on Slide N+1, while outgoing elements sweep cleanly into the opposite void.
 
-### M2 — Chapter Numeral Zoom & Badge Shrink (章节数字缩放承接)
-- **Use for:** TOC → Chapter Divider → First Content Slide.
-- **Mechanics:** Magnify `!!ch1_num` from TOC (`30–66pt`) to a monumental divider numeral (`196–265pt`), then shrink it on the next slide into a crisp `16–24pt` top-left badge. Works cleanly with **any** divider gravity (bottom-left, top-left, or right-aligned).
-
-### M3 — Vertical Column Live Rise (等比柱体自基线升起)
-- **Use for:** Chapter Divider → Vertical Column Bar Chart (age gradients, cohort ladders, quarterly metrics).
-- **Mechanics:** Stage 4–7 rectangular column stubs (`w ≥ 0.85 in, h ≈ 0.22 in`) just below the bottom canvas edge (`y = 7.65 in`) on the divider slide with names `!!col_1`..`!!col_n`. On the chart slide, extend each column upward from the baseline to its exact proportional height (`840–860 ms`).
-
-### M4 — Trajectory Dot Live Plot (折线节点跃升绘线)
-- **Use for:** Preceding breakdown slide → Floating Trajectory Polyline Chart.
-- **Mechanics:** Stage 4–6 small circular nodes (`!!dot_1`..`!!dot_n`) off-bottom at their exact target X coordinates; on the chart slide, each dot rises vertically to its exact curve Y coordinate (`860 ms`).
-
-### M5 — Focal Scale & Spotlight Cursor Glide (无框聚光与游标滑移)
-- **Use for:** Consecutive 2–3 step process/equation/pillar breakdowns (`M → V → P×Y`, `AUDIO → VIDEO → REASON`).
-- **Mechanics:** Keep terms in fixed optical centers; scale active term (`60pt ↔ 124–136pt`) while gliding a 4-stop Gaussian crimson spotlight (`!!eq_glow`, `alpha 10–13%`) and fixed-height crimson cursor (`!!cursor`, `0.055–0.06 in` tall) horizontally underneath (`700–740 ms`).
-
-### M6 — Multi-Actor Bar Reorganization (多要素条形重组)
-- **Use for:** Direct before-and-after transformations (e.g., 3-column gaps/collapse → right-hand recovery/intervention gauges).
-- **Mechanics:** Match 3 numerals (`!!iv1_num`..), 3 labels (`!!iv1_lbl`..), 3 tracks (`!!iv1_trk`..), and 3 fixed-height fill bars (`!!iv1_fill`..) so all 12 actors pan smoothly into a vertical gauge stack while bars elongate and shift crimson → charcoal (`850–880 ms`).
-
-### M7 — Timeline Track & Milestone Zoom (时间轴升顶与节点展开)
-- **Use for:** Baseline slide → Chronological milestone breakdown.
-- **Mechanics:** Lift `!!tl_line` (`0.018 in`) from bottom margin to upper axis while clustered ticks (`!!tl_t1`, `!!tl_t2`, `!!tl_dot`) spread horizontally across 3–4 columns (`820–840 ms`).
-
-### M8 — Value Anchor Carryover & Split Curtain Unfold (核心数值承接 / 幕布展开)
-- **Use for:** Chart → Paired Comparison (e.g., `!!val_3858` glides from vertical bar peak directly onto horizontal comparison bar), or Rare Split (50/50 or 38/62) → Full-Bleed Reveal (`!!split_l` retracts off-left while `!!split_r` unfolds across `13.333 in`).
+### K5 · Kinetic Data Growth + Staggered Micro-Fade (数据实时生长 + 微滞后层次)
+- **Live Column / Bar / Dot / Arc Growth:** Stage vertical columns as `0.22 in` baseline stubs (`!!col_1`..`!!col_6`), trajectory dots off-bottom (`!!dot_1`..`!!dot_6`), or horizontal bars at baseline width — then grow them to exact proportional values during the Morph (`880–1050 ms`).
+- **Staggered Micro-Fade Polish:** After a lush `1100 ms` Morph lands, optionally add 1–2 subtle `add_fade_in(spid, dur_ms=340, delay_ms=140)` / `delay_ms=260` entrances on crisp secondary takeaways so the eye reads: **1. Geometry lands → 2. Headline locks → 3. Evidence whispers in**. (Zero click-per-bullet chains — always `on_click=False`!)
 
 ---
 
-## 4. Low-Halo Lighting & Duration Calibration
+## 3. Strictly Forbidden Motion Patterns
 
-- **Low-Halo Lighting:** Always render directional background washes inside native `<p:bg>` (`set_ambient_bg(..., angle_deg=135)`), and keep `add_spotlight` at 4-stop Gaussian falloff (`alpha 7–13%`).
-- **Durations:**
-  - Micro cursor / spotlight shift: `680–740 ms`
-  - Standard translation / rise / unfold: `800–860 ms`
-  - Multi-actor (8–12 object) reorganization: `850–880 ms`
-  - Directional chapter break (`push` `l`/`u`): `680–720 ms`
-  - Calm reset / closing (`fade`): `580–680 ms`
-  - Optional in-slide entrance: single `Fade` (`presetID="10"`, `380–480 ms`, `withEffect`) on cover/closing display headline only.
-
-All Morph transitions MUST use `Slide.set_morph()` in `scripts/ppt_engine.py`, which wraps `<p159:morph option="byObject"/>` inside `<mc:AlternateContent>` with `<p:fade/>` fallback.
+1. **Thin-line-to-background explosions (严禁细线变巨块):** Never morph a thin line (`w ≤ 0.15 in` or `h ≤ 0.15 in`) into a thick block (`w ≥ 3.0 in` AND `h ≥ 3.0 in`), or vice versa. (Keep spines/slabs `≥ 0.85 in` wide when expanding them into panels!)
+2. **Aimless shape wandering:** Never reuse a `!!` name across semantically unrelated objects. `ppt_engine.py` automatically isolates every non-`!!` shape via `!!_s{slide}_{spid}` so **only** your explicit `!!` actors morph.
+3. **Mutating `adj` handles on Morphing `blockArc` / `donut` / `frame` shapes (严禁跨页改动几何 `adj` 参数，避免重影鬼影 bug):**
+   PowerPoint's Morph engine **cannot** interpolate `<a:avLst>` adjustment handles (`adj`, `adj1`, `adj2`, `adj3`) on preset shapes (`blockArc`, `donut`, `frame`). If any `adj` handle changes between consecutive slides on a shared `!!` shape, PowerPoint falls back to cross-fading the old shape while fading in the new shape — creating **duplicate extra rings mid-transition that vanish at the end**.
+   - **Fix 1:** Freeze `adj` values **100% identically** across both slides whenever Morphing a `blockArc` / `donut` / `frame` (only animate `x`, `y`, `w`, `h`, `rot_deg`, and `fill` color).
+   - **Fix 2:** For concentric circular rings, prefer pure `add_ellipse(..., fill=None, line_color=..., line_pt=...)` (zero `adj` handles → 100% single-object vector Morph with zero ghosts!).
+   - `ppt_engine.py --validate` automatically detects any `prst` or `adj` mismatch on `!!` Morph pairs.
+4. **Timid 1–2 label Morphs:** Do not set `set_morph` just to nudge a tiny `01` page tag 2 inches while the entire rest of the slide cross-fades — either choreograph a real multi-actor spatial move (6+ actors) or use a crisp `push`/`fade`.
+5. **Template-script cloning:** Never copy all acts of `reference_deck_v25.py` verbatim.
+6. **Gimmick animations:** Zero Fly-In, Bounce, Swivel, Zoom, Typewriter, Dissolve, or click-by-click bullet spam.
 
 ---
 
-## 5. The Silent Motion Test (静音动效测试)
+## 4. Technical Calibration (Native OOXML)
 
-Watch two consecutive slides transition **without reading the presenter notes**:
-- Can your eye instantly track *which element moved* and *what the next slide wants you to read first*?
-- Does the motion feel calm, physical, and bespoke to this slide's content — not a recycled trick?
-If a transition feels loud, bouncy, or forced, replace it with a clean `push` or `fade`.
+- Always use `Slide.set_morph(dur_ms=..., option="byObject")` (or `option="byWord"` for kinetic typographic rearrangement slides), which emits native `<p159:morph>` inside `<mc:AlternateContent>` with `<p:fade/>` fallback.
+- Rotation values (`rot_deg`) are automatically normalized modulo `360°` to positive OOXML angles (`0..21600000`) by `ppt_engine.py` — for smooth Morph spins, rotate by `±15°` to `±120°` between consecutive slides (`15° → 105°` rotates cleanly `90°` clockwise; `345° → 15°` rotates cleanly `30°` across zero).
+- Keep directional washes inside native `<p:bg>` (`set_ambient_bg`) and spotlights at 4-stop Gaussian (`alpha 7–14%`) for zero ugly alpha-halo ghosts during fast Morph sweeps.

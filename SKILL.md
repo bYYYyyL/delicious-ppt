@@ -1,54 +1,52 @@
 ---
 name: delicious-ppt
 description: >-
-  Creates or redesigns minimalist industrial, Swiss-grid editorial/poster-style PowerPoint (.pptx)
-  presentations with calm chiaroscuro monochrome lighting, surgical signal-red accents, rich
-  semantically purposeful PowerPoint Morph (平滑移动) choreography, and natural non-AI-sounding
-  copywriting. Use whenever the user asks to make, redesign, or polish a PPT/deck/slides in their
-  personal style, industrial minimalist poster style, monochrome+red style, or with smooth Morph transitions.
+  Creates or redesigns jaw-dropping graphic-design-poster PowerPoint (.pptx) presentations rooted
+  in International Typographic Style (Swiss grid), Russian Constructivism, Tokyo-Zurich exhibition
+  posters, chiaroscuro monochrome lighting, surgical signal-red accents, cinema-grade multi-plane
+  PowerPoint Morph (平滑移动) choreography, and humanized non-AI-sounding copywriting. Use whenever
+  the user asks to make, redesign, or polish a PPT/deck/slides in poster style, industrial
+  minimalist style, monochrome+red style, or with smooth Keynote-grade Morph transitions.
 ---
 
-# Delicious PPT (`delicious-ppt` · v2.6 Modular Grammar)
+# Delicious PPT (`delicious-ppt` · v3.0 Poster & Cinema-Morph System)
 
-A self-contained, zero-dependency personal presentation design system grounded in **information denoising (`设计 = 信息降噪`)**, borderless Swiss poster composition, and purposeful Morph choreography.
+A zero-dependency presentation design system built on **real exhibition-poster graphic design** (Josef Müller-Brockmann Swiss Grid, Constructivist geometry, edge-bleed cropping, vertical CJK spines) and **Keynote/cinema-grade PowerPoint Morph choreography**.
 
-> **Anti-Template-Cloning Law (风格统一，绝不套模):**
-> Keep the **visual DNA** constant (chiaroscuro monochrome + `≤10%` signal red, `0px` sharp Swiss geometry, extreme scale/weight contrast, zero trailing periods, semantic Morph) — **never clone the slide sequence, opening choreography, or fixed coordinates of `examples/reference_deck_v25.py`.** Compose every deck from scratch around the topic's own data structure by selecting from the layout families in [references/poster-layouts.md](./references/poster-layouts.md) and the atomic Morph menu in [references/motion-choreography.md](./references/motion-choreography.md).
-
-## Core Principles
-
-- **Borderless Poster First (无框海报基底)** — `45–60%` open canvas, Gestalt spacing (`组间距离 ≥ 2× 组内距离`), and extreme **`6:1–15:1` typographic scale & `Light`/`Black` weight contrast**. Never wrap Cover, Question, Chapter Divider, Chart, or Closing headlines in rectangular color boxes.
-- **Chiaroscuro Monochrome Depth + ≤10% Signal Red** — High-relief directional native `<p:bg>` studio lighting (`135°`), smooth 4-stop Gaussian radial spotlights (`alpha 7–13%`), and selective floating proof cards with deeper diffused contact shadows (`blur 38–42pt`, `dist 14–15pt`).
-- **Modular Semantic Morph Choreography** — Every Morph obeys **"same thing, new focus"**. Choose **3–5 atomic Morph techniques** that match the topic's logic (e.g., spine-to-canvas expansion, live-rising vertical columns, horizontal bar/gauge reorganization, focal spotlight glide, live trajectory plot, timeline zoom, or 1 rare split curtain unfold) rather than replaying one fixed multi-act script. All non-`!!` shapes are automatically isolated per slide (`!!_s{slide}_{spid}`) so zero thin-line-to-block explosions or aimless shape jumps occur.
-- **Humanized, Zero-AI-Smell Copy & No Trailing Periods** — Concrete facts, zero buzzwords/emojis, anti-widow (`孤行`) line breaks, and **zero trailing periods/closing punctuation at the end of slide text blocks**.
+> **Anti-Boring-Slide Law (拒绝平庸 PPT，把每一页做成展览级海报):**
+> 1. **Break "Header-Top + Bullets-Below" Monotony:** Never repeat the same top-left header + neat list layout on more than 2 consecutive slides. Build every deck from at least **4 distinct Poster Archetypes** in [references/poster-layouts.md](./references/poster-layouts.md) (Edge-Bleed Cropped Type, Four-Corner Perimeter Lock, Constructivist Diagonal Slash, Vertical CJK Spine, Concrete Art Geometric Protagonist, Staggered Staircase, Exploded Blueprint Anatomy).
+> 2. **Geometric Visual Protagonists, Not Pure Text Walls:** At least **40% of slides** must feature a bold, mathematically crisp native-OOXML visual protagonist (`blockArc` arcs, `donut` optical rings, `parallelogram`/`rtTriangle` slashes, exploded 3D/layer schematics, die mosaics, proportional columns) built via `add_shape` / `add_rect` / `add_ellipse`.
+> 3. **Cinema-Grade Kinetic Morph, Not Tiny Label Nudges:** Target **75–85% Morph transitions** with **6–18 coordinated `!!` actors** — multi-plane parallax dollies (`1050–1450 ms`), rotational blueprint deconstructions (`rot_deg` + explode), persistent visual protagonists evolving across 3–5 consecutive slides, and edge-bleed entrances/exits.
+> 4. **Zero Template-Cloning:** Keep the visual DNA constant; **never clone** `examples/reference_deck_v25.py`'s slide order or fixed coordinates.
 
 ## Visual DNA (Fixed Across Every Deck)
 
 | Dimension | Standard |
 |---|---|
-| **Canvas & Lighting** | 16:9 widescreen (`13.333 × 7.500 in`), `0px` sharp corners · Native `<p:bg>` `135°` studio wash + 4-stop Gaussian `add_spotlight` (`alpha 7–13%`, low halo) · Selective floating data cards with diffused shadows (`blur 38–42pt`, `dist 14–15pt`, light `alpha 15–17%`, dark `alpha 30–50%` + `0.75pt` `#444450` rim) |
-| **Palette (60-30-10)** | Dark `#2E2E36 → #151518 → #070709` (crimson mood `#361C21 → #141216 → #070709`) / Light `#FFFFFF → #F1F1ED → #DCDCD5` (60%) · Ink `#1F1F22`, `#FFFFFF`, WCAG grays `#5C5C62` / `#9A9AA0` / `#C8C8CC` (30%) · **Signal Red `#C8232C` / `#E53935` (≤10%)** |
-| **Scale & Weight** | **Extreme `6:1–15:1` contrast** · Chapter numerals (optional, divider slides only): `180–265pt` `Impact` · Hero figures: `92–140pt` `Impact` · Headlines: `34–64pt` `Noto Sans SC Black` · Airy contrast lines: **`18–24pt` `Noto Sans SC Light`** · Body: `13.5–15pt` `Noto Sans SC` (`1.58–1.66` line height) · Meta/Page: `9–10.5pt` `Consolas` |
-| **Hard Bans** | No neon/cyber gradients · No boxes behind cover/question/divider/chart/closing headlines · No persistent web UI chrome/tabs/grids/octagons · **No trailing periods (`。`, `.`, `，`, `；`) at the end of slide text blocks** · Ban `STXinwei`, `STZhongsong`, `SimSun`, `KaiTi`, `FangSong`, emojis |
-| **Motion Grammar** | **~55–75% Semantic Morph** (pick 3–5 modular techniques from `motion-choreography.md` matching the content) · **Directional Breaks:** `push` (`l`/`u`), at most 1 rare `split` (`vert`) climax, calm `fade` reset/closing · **Zero template-script cloning** |
+| **Canvas & Lighting** | 16:9 widescreen (`13.333 × 7.500 in`), `0px` sharp corners · Native `<p:bg>` `135°` studio chiaroscuro wash + 4-stop Gaussian `add_spotlight` (`alpha 7–14%`) · Selective floating slabs (`blur 38–42pt`, `dist 14–15pt`) |
+| **Palette (60-30-10)** | Dark `#2E2E36 → #151518 → #070709` (crimson mood `#361C21 → #141216 → #070709`) / Light `#FFFFFF → #F1F1ED → #DCDCD5` (60%) · Ink `#1F1F22`, `#FFFFFF`, WCAG grays `#5C5C62` / `#9A9AA0` / `#C8C8CC` (30%) · **Signal Red `#C8232C` / `#E53935` (≤10–14% clipped)** |
+| **Poster Typography** | **Extreme `8:1–25:1` micro-macro contrast** · Edge-bleed cropped display type: `200–340pt` `Impact` / `Noto Sans SC Black` · Vertical CJK spines (`vertical=True`, `vert="eaVert"`) · Headlines: `38–68pt` `Noto Sans SC Black` · Airy contrast lines: `18–24pt` `Noto Sans SC Light` · Body: `13.5–15pt` `Noto Sans SC` (`1.58–1.66` line height) · Colophon/Meta: `9–10.5pt` `Consolas` |
+| **Native Poster Geometry** | `add_shape(prst="blockArc"|"donut"|"pie"|"frame"|"rtTriangle"|"parallelogram", adj=..., rot_deg=...)`, `add_ellipse(..., rot_deg=...)`, `add_text(..., vertical=True, rot_deg=...)`, `add_gradient_rect(..., rot_deg=...)` |
+| **Hard Bans** | No neon/cyber gradients · No card boxes wrapping cover/question/divider/closing headlines · **No bottom-right page numbers or slide footers (`02`, `02 / 12`)** · No web UI chrome/tabs/emojis · **No trailing periods (`。`, `.`, `，`, `；`) at the end of slide text blocks** · **Never mutate `adj` handles on a `!!` `blockArc`/`donut`/`frame` across Morph slides** · Ban `STXinwei`, `STZhongsong`, `SimSun`, `KaiTi`, `FangSong` |
+| **Motion Grammar** | **75–85% Cinema Morph (6–18 `!!` actors/slide):** K1 Parallax Dolly (`1050–1450 ms`), K2 Rotational Deconstruction (`rot_deg` + explode), K3 Persistent Visual Protagonist Arc (3–5 slides), K4 Edge-Bleed Sweeps, K5 Live Column/Dot/Arc Growth · Crisp `push`/`split` only for dramatic resets |
 
 ## 5-Step Agent Workflow
 
-1. **Plan narrative & humanize copy.**
-   Read [references/copywriting-humanizer.md](./references/copywriting-humanizer.md). Keep only the 10% core thesis and 30% concrete proof on slides; place deep detail and full citations in speaker notes (`slide.set_notes(...)`). Enforce anti-widow line breaks and **zero trailing periods**.
+1. **Plan narrative & strip AI-slop copy.**
+   Read [references/copywriting-humanizer.md](./references/copywriting-humanizer.md). Keep only the 10% core thesis and 30% concrete proof on slides; put deeper evidence and citations in speaker notes (`slide.set_notes(...)`). Enforce anti-widow line breaks and **zero trailing periods**.
 
-2. **Choose a bespoke Deck Composition Profile (BEFORE coding).**
-   Read [references/design-system.md](./references/design-system.md) and [references/poster-layouts.md](./references/poster-layouts.md). Pick topic-appropriate families — **do NOT default to the same cover/TOC/chart sequence every time**:
-   - **Cover & Closing Bookend:** Dark typographic poster vs Light monograph with left obsidian spine vs Top-rule asymmetric poster.
-   - **TOC / Index:** Open 4-column horizontal grid vs Open paper + floating sheet vs Dark left spine + rows.
-   - **Chapter Dividers:** Right giant numeral vs Bottom-left / top-right diagonal vs Centered breathing thesis break.
-   - **Data & Evidence Mix:** Match the actual data (vertical rising columns, horizontal proportional bar-ladder, paired comparison bars, Swiss literature/spec matrix, floating trajectory curve, 2×2 Swiss crosshair blueprint, asymmetric left-KPI ledger, or 38/62 causal split).
+2. **Design a Poster-First Storyboard + Visual Protagonist (BEFORE coding).**
+   Read [references/design-system.md](./references/design-system.md) and [references/poster-layouts.md](./references/poster-layouts.md):
+   - Invent **1–2 topic-native Geometric Visual Protagonists** made of native shapes (e.g., concentric `blockArc` optical rings, an explodable multi-layer architectural stack, a reticle die mosaic, a Constructivist diagonal tension beam, or a vertical CJK exhibition spine).
+   - Map each slide to a **distinct Poster Archetype (`P01`–`P10`)** so consecutive slides shift spatial gravity (center void → diagonal slash → edge-bleed crop → exploded blueprint → vertical spine → stark gallery pause) instead of repeating "top-left header + list".
 
-3. **Select 3–5 semantic Morph techniques from the atomic menu.**
-   Read [references/motion-choreography.md](./references/motion-choreography.md). Match each transition to what changed (e.g., spine expands into dark backdrop, columns rise live from baseline, active metric docks onto comparison chart, spotlight glides across concepts). Only consult `examples/reference_deck_v25.py` if you need an OOXML API or `!!` syntax reference — **never copy its slide sequence or coordinates.**
+3. **Choreograph Cinema-Grade Multi-Actor Morphs.**
+   Read [references/motion-choreography.md](./references/motion-choreography.md). Plan **6–18 coordinated `!!` actors** per Morph using **K1–K5**:
+   - Let your Geometric Visual Protagonist **physically scale, rotate (`rot_deg`), split open, and reassemble** across 3–5 slides.
+   - Use differential travel speeds (slow background cropped type + medium midground protagonist + fast foreground sweeps) to create genuine **2.5D parallax depth** (`1050–1400 ms`).
+   - Pair key Morph landings with staggered `add_fade_in(spid, dur_ms=360, delay_ms=160)` on secondary micro-labels when extra rhythm helps.
 
-4. **Generate the `.pptx` with the zero-dependency OOXML engine.**
-   Import `scripts/ppt_engine.py` relative to this skill's folder (requires only Python 3 stdlib; clones the Microsoft-PowerPoint-certified skeleton [resources/base_template.pptx](./resources/base_template.pptx) so PowerPoint opens with zero repair dialogs):
+4. **Generate the `.pptx` with the zero-dependency OOXML engine (`scripts/ppt_engine.py`).**
    ```python
    import os, sys
    SKILL_DIR = "<path-to-this-skill-folder>"
@@ -60,38 +58,38 @@ A self-contained, zero-dependency personal presentation design system grounded i
        FONT_BODY_CN, FONT_LIGHT_CN, FONT_LIGHT_EN, FONT_MONO,
    )
 
-   deck = Deck(title="Deck Title", author="delicious-ppt")
+   deck = Deck(title="Deck Title", author="delicious-ppt v3.0")
    s = deck.add_slide(bg_color=BG_DARK)
-   s.set_ambient_bg(dark=True, angle_deg=135)              # native <p:bg> low-halo wash
-   s.add_spotlight(3.6, 3.0, 5.2, color=WHITE, alpha=0.09, name="!!spot")
-   s.set_morph(dur_ms=850, option="byObject")              # or s.set_transition("push", 700, "l")
-   s.add_gradient_rect(x, y, w, h, stops, angle_deg=140, line_color="E4E4DE", line_pt=0.75, shadow=(40, 15, 0.16))
-   s.add_text(x, y, w, h, "标题", size_pt=50, color=WHITE, font_en=FONT_DISPLAY_CN, font_cn=FONT_DISPLAY_CN, bold=True)
+   s.set_ambient_bg(dark=True, angle_deg=135)
+   s.set_morph(dur_ms=1150, option="byObject")
+   # Native Swiss/Constructivist poster geometry:
+   s.add_shape("blockArc", 6.2, -1.2, 8.8, 8.8, fill=RED, adj={"adj1": 0, "adj2": 5400000, "adj3": 16000}, rot_deg=25, name="!!arc_1")
+   s.add_shape("donut", 7.4, 1.4, 4.6, 4.6, fill=WHITE, alpha=0.14, adj={"adj": 9000}, name="!!ring_1")
+   s.add_text(11.6, 0.8, 1.1, 5.8, "纵排汉字海报脊", size_pt=38, color=WHITE, font_cn=FONT_DISPLAY_CN, bold=True, vertical=True, name="!!vspine")
    s.set_notes("Speaker notes here")
    deck.save("output.pptx")
    ```
-   > **Note on `add_rich_text`:** Never put `\n` inside a single `run` string; use separate paragraph dicts in the `paragraphs` list so PowerPoint renders clean line breaks.
+   > **Note on `add_rich_text`:** Never put `\n` inside a single `run` string; use separate paragraph dicts.
 
-5. **Validate and run the pre-delivery 5-check audit.**
+5. **Validate and run the 5-check Poster & Motion QA audit.**
    ```bash
    python <skill-dir>/scripts/ppt_engine.py --validate <output.pptx>
    ```
-   Must report **`Summary: 0 error(s), 0 warning(s)`** (checks XML validity, broken rels, `rPr`/`spPr` element ordering, banned fonts, Morph `!!` pairing, thin-line explosions, trailing periods, text density, red area cap, and `notesStyle`). Also check zero foreground text bounding-box overlaps.
+   Must report **`Summary: 0 error(s), 0 warning(s)`**, plus run a bounding-box overlap & widow check on all foreground text boxes.
 
-## Reference Library (All Self-Contained)
+## Reference Library
 
-- [references/design-system.md](./references/design-system.md) — Studio lighting, 60-30-10 tokens, WCAG contrast, `6:1–15:1` typography, subtraction rules.
-- [references/poster-layouts.md](./references/poster-layouts.md) — Selectable borderless layout families (covers, TOCs, dividers, charts, matrices, blueprints, rare splits).
-- [references/motion-choreography.md](./references/motion-choreography.md) — Modular atomic Morph menu, same-thing-new-focus rules, low-halo discipline, anti-cloning bans.
+- [references/poster-layouts.md](./references/poster-layouts.md) — **10 International Poster Composition Archetypes (`P01`–`P10`)** distilled from Swiss Style (Josef Müller-Brockmann), Constructivism, Edge-Bleed Cropping, Four-Corner Framing, and Vertical CJK Exhibition Posters.
+- [references/motion-choreography.md](./references/motion-choreography.md) — **Cinema-Grade Kinetic Morph System (`K1`–`K5`)**: multi-plane parallax dollies, rotational blueprint deconstruction, persistent visual protagonist arcs, duration physics, and anti-cloning bans.
+- [references/design-system.md](./references/design-system.md) — Chiaroscuro lighting, 60-30-10 tokens, WCAG contrast, `8:1–25:1` typography.
 - [references/copywriting-humanizer.md](./references/copywriting-humanizer.md) — Density budgets, `humanizer-zh` + `@tutuMochi` anti-AI-slop rules, no-trailing-period standard.
-- [scripts/ppt_engine.py](./scripts/ppt_engine.py) — Zero-dependency Python 3 OOXML `.pptx` generator + validator (uses [resources/base_template.pptx](./resources/base_template.pptx)).
-- [examples/minimal_demo_spec.py](./examples/minimal_demo_spec.py) — Compact 5-slide smoke test & API starter.
-- [examples/reference_deck_v25.py](./examples/reference_deck_v25.py) — Optional OOXML/Morph API syntax cookbook (do NOT clone its slide sequence or coordinates).
+- [scripts/ppt_engine.py](./scripts/ppt_engine.py) — Zero-dependency OOXML generator + validator with `add_shape`, `vertical=True`, and `rot_deg` on all primitives.
+- [examples/minimal_demo_spec.py](./examples/minimal_demo_spec.py) & [examples/reference_deck_v25.py](./examples/reference_deck_v25.py) — Optional OOXML/Morph syntax cookbooks only (never clone slide sequences).
 
-## Pre-Delivery 5-Check Anti-AI Audit
+## Pre-Delivery 5-Check Poster & Motion Audit
 
-- [ ] **Original Composition Check (去模板化自检):** Did the topic's data structure drive the cover polarity, TOC format, chapter rhythm, and chart types — with zero copy-paste of `reference_deck_v25.py`'s slide order?
-- [ ] **Squint Test (眯眼测试):** Zoomed out, does each slide reveal **1 unmistakable focal point** within 3 seconds?
-- [ ] **Subtraction & Proximity Test (留白与亲密性):** `45–60%` open space, inter-group gap `≥ 2×` intra-group gap, borderless headlines (no boxes behind cover/question/divider/chart/closing text).
-- [ ] **Contrast & No-Widow Test (对比度与断行):** WCAG `≥ 4.5:1` body contrast, CN line-height `1.58–1.66`, zero 1–2 char widow lines, **文本块末尾无句号（大标题严禁加句号）**, zero banned fonts, zero text-box overlaps.
-- [ ] **Silent Motion Test (静音动效测试):** Every Morph obeys "same thing, new focus" with automatic `!!_s{n}_{id}` isolation and low-halo native `<p:bg>`; `ppt_engine.py --validate` reports `0 error(s), 0 warning(s)`.
+- [ ] **Poster Tension Check (海报张力自检):** Does the deck deploy ≥4 distinct Poster Archetypes (`P01`–`P10`) with ≥40% iconic geometric visual protagonists and zero monotonous "top-left header + bullets" streaks?
+- [ ] **Cinema Morph Check (电影级动效自检):** Are 75–85% of transitions Morph with **6–18 coordinated `!!` actors** (parallax speeds, `rot_deg` rotations, zooms, exploded anatomy, edge-bleed sweeps), with **frozen identical `adj` handles** on all `blockArc`/`donut`/`frame` Morphs (zero duplicate ghost shapes)?
+- [ ] **Squint & Whitespace Check (眯眼与负空间):** `45–65%` stark negative space, 1 unmistakable protagonist within 2 seconds, zero enclosing card boxes behind headlines, **zero bottom-right page numbers (`02`, `02 / 12`)**.
+- [ ] **Contrast & No-Widow Check (对比度与断行):** WCAG `≥4.5:1` body contrast, zero 1–2 char widow lines, **文本块末尾无句号**, zero banned fonts, zero foreground text overlaps.
+- [ ] **Engine QA Check:** `ppt_engine.py --validate` reports **`0 error(s), 0 warning(s)`**.

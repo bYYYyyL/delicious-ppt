@@ -73,7 +73,7 @@ Always emit **both** `<a:latin>` and `<a:ea>` tags on every run so Chinese never
 | **CN Poster Headline** | `Impact` / `Noto Sans SC Black` | `Noto Sans SC Black` | `Microsoft YaHei` (Bold) |
 | **Airy Light Contrast Lines** (tension setups, editorial lead-ins) | `Bahnschrift Light` | `Noto Sans SC Light` | `Microsoft YaHei Light` |
 | **Body & Analytical Copy** | `Noto Sans SC` | `Noto Sans SC` | `MiSans` / `Microsoft YaHei` |
-| **Quiet Meta / Page Numbers** | `Consolas` | `Noto Sans SC` | `JetBrains Mono` |
+| **Quiet Meta / Colophon** | `Consolas` | `Noto Sans SC` | `JetBrains Mono` |
 
 ### Five-Level Scale Ladder
 
@@ -84,7 +84,7 @@ Always emit **both** `<a:latin>` and `<a:ea>` tags on every run so Chinese never
 | **Section / Punchline Headline** | `40–60` | Black | `1.18–1.30` | Left | High-impact assertion or turn |
 | **Light Contrast Lead / Setup** | `20–26` | **Light** (`Noto Sans SC Light`) | `1.45–1.55` | Left | Airy quiet setup amplifying a bold punchline |
 | **Body Copy / Subhead** | `13–15.5` / `19–22` | Regular / Bold | **`1.55–1.72`** | Left | Concrete proof (flush-left, no widows!) |
-| **Meta / Citation / Page No.** | `9.5–11.5` | Regular | `1.30` | Left / Right | Quiet provenance & page marker |
+| **Meta / Citation / Colophon** | `9.5–11.5` | Regular | `1.30` | Left / Right | Quiet provenance & colophon (never bottom-right page numbers!) |
 
 ### Line-Break & Anti-Widow Rule
 - Never allow 1–2 lonely Chinese characters (`孤行`) on a trailing line. Tighten phrasing or insert deliberate `\n` breaks at natural semantic pauses.
@@ -100,4 +100,4 @@ Always emit **both** `<a:latin>` and `<a:ea>` tags on every run so Chinese never
 Do **three passes of subtraction** before accepting a slide:
 1. **Cut boxes:** Remove rectangle frames around text blocks, metrics, and charts. Let alignment and generous margins define groups.
 2. **Cut lines:** Remove heavy footer divider bars and multi-axis borders. Use at most one whisper hairline (`0.012–0.018 in`) where a true axis or table row needs a baseline.
-3. **Cut ornaments:** Skip background grids, floating shapes, decorative corner ticks on interior slides, and repeated geometric icons. Keep corner L-brackets strictly for **Cover** and **Closing** posters.
+3. **Cut ornaments & page numbers:** Skip background grids, floating shapes, decorative corner ticks on interior slides, repeated geometric icons, and **all bottom-right page numbers / slide footers (`02`, `02 / 12`)**. Keep corner L-brackets strictly for **Cover** and **Closing** posters.
